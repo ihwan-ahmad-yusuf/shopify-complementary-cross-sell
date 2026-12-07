@@ -17,6 +17,12 @@ the order, custom-coded rather than solved with an app subscription.
 > http://localhost:8787/demo/ — a static product page wired to a mock of the
 > same `/cart.js` + `/cart/add.js` endpoints the section uses in production.
 
+## Screenshots
+
+| Desktop — product page + cross-sell card + live cart | After "Add both to cart": no duplicate main line |
+|---|---|
+| ![Desktop demo: product page with the "Pairs well with" card, cart showing duvet and clip set, total $148](demo/screenshot-desktop.png) | ![Mobile viewport after adding both items, cart badge updated](demo/screenshot-mobile.png) |
+
 ---
 
 ## What the client gets
