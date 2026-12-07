@@ -1,0 +1,140 @@
+/* Complementary product cross-sell — theme-agnostic styles.
+   Reads theme CSS variables where the theme defines them (Dawn) and falls
+   back to safe neutrals on other themes. Loaded only when the section has
+   a complementary product to render. */
+
+.complementary {
+  margin: 1.5rem 0 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border, rgba(18, 18, 18, 0.12));
+  border-radius: var(--media-radius, 12px);
+  background: var(--color-background, #fff);
+}
+
+.complementary__heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-foreground, #1a1a1a);
+  opacity: 0.75;
+}
+
+.complementary__card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.complementary__image {
+  width: 80px;
+  height: 80px;
+  flex: 0 0 auto;
+  border-radius: var(--media-radius, 8px);
+  object-fit: cover;
+  background: var(--color-background-secondary, #f6f6f6);
+}
+
+.complementary__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.complementary__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-foreground, #1a1a1a);
+  text-decoration: none;
+}
+
+.complementary__title:hover {
+  text-decoration: underline;
+}
+
+.complementary__variant-label {
+  font-size: 0.75rem;
+  color: var(--color-foreground, #1a1a1a);
+  opacity: 0.6;
+}
+
+.complementary__variant-select,
+.complementary__variant-static {
+  font-size: 0.875rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--color-border, rgba(18, 18, 18, 0.3));
+  border-radius: 6px;
+  background: var(--color-background, #fff);
+  color: var(--color-foreground, #1a1a1a);
+  max-width: 100%;
+}
+
+.complementary__price {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-foreground, #1a1a1a);
+}
+
+.complementary__add {
+  display: block;
+  width: 100%;
+  margin-top: 0.875rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: var(--buttons-radius, 8px);
+  background: var(--button-background, #1a1a1a);
+  color: var(--button-foreground, #fff);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.complementary__add:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.complementary__add:disabled {
+  cursor: not-allowed;
+  background: var(--button-background, #1a1a1a);
+  opacity: 0.4;
+}
+
+.complementary__add.is-loading {
+  position: relative;
+  color: transparent;
+}
+
+.complementary__add.is-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: -0.5625rem 0 0 -0.5625rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: complementary-spin 0.7s linear infinite;
+}
+
+@keyframes complementary-spin {
+  to { transform: rotate(360deg); }
+}
+
+.complementary__status {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  min-height: 1.1em;
+}
+
+.complementary__status.is-error {
+  color: var(--color-error, #b3261e);
+}
+
+.complementary__status.is-ok {
+  color: var(--color-success, #1e7a37);
+}

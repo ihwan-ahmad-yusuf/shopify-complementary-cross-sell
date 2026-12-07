@@ -1,0 +1,89 @@
+{%- comment -%}
+  Card for the complementary product: variant picker, live price and the
+  "Add both to cart" button.
+
+  The markup is kept in sync with the static demo (demo/index.html) so the
+  demo exercises exactly what this snippet renders.
+
+  Params:
+    complement     {product}  product referenced by custom.complementary_product
+    heading        {string}   section heading
+    add_label      {string}   add-both button label
+    sold_out_label {string}   sold-out label
+    section_id     {string}   owning section id (unique form label ids)
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = complement.selected_or_first_available_variant
+  assign heading = heading | default: 'Pairs well with'
+  assign add_label = add_label | default: 'Add both to cart'
+  assign sold_out_label = sold_out_label | default: 'Sold out'
+-%}
+
+<div class="complementary" data-complementary-root>
+  <p class="complementary__heading">{{ heading | escape }}</p>
+
+  <div class="complementary__card">
+    {%- if complement.featured_image -%}
+      <img
+        class="complementary__image"
+        src="{{ complement.featured_image | image_url: width: 160 }}"
+        alt="{{ complement.featured_image.alt | default: complement.title | escape }}"
+        width="80"
+        height="80"
+        loading="lazy"
+      >
+    {%- endif -%}
+
+    <div class="complementary__details">
+      <a class="complementary__title" href="{{ complement.url }}">{{ complement.title | escape }}</a>
+
+      {%- if complement.variants.size > 1 -%}
+        <label class="complementary__variant-label" for="ComplementaryVariant-{{ section_id }}">
+          {{- complement.options[0] | default: 'Variant' | escape -}}
+        </label>
+        <select
+          id="ComplementaryVariant-{{ section_id }}"
+          class="complementary__variant-select"
+          data-complementary-select
+        >
+          {%- for variant in complement.variants -%}
+            <option
+              value="{{ variant.id }}"
+              data-price="{{ variant.price | money }}"
+              data-available="{{ variant.available }}"
+              {% if variant.id == current_variant.id %}selected{% endif %}
+            >
+              {{- variant.title | escape -}}{%- unless variant.available %} — {{ sold_out_label }}{% endunless -%}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- else -%}
+        <span
+          class="complementary__variant-static"
+          data-complementary-single
+          data-variant-id="{{ current_variant.id }}"
+          data-price="{{ current_variant.price | money }}"
+          data-available="{{ current_variant.available }}"
+        >
+          {{- current_variant.title | escape -}}
+        </span>
+      {%- endif -%}
+
+      <span class="complementary__price" data-complementary-price>{{ current_variant.price | money }}</span>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="complementary__add"
+    data-complementary-add
+    data-add-label="{{ add_label | escape }}"
+    data-sold-out-label="{{ sold_out_label | escape }}"
+    {% unless current_variant.available %}disabled{% endunless %}
+  >
+    {{- add_label -}}
+  </button>
+
+  <p class="complementary__status" data-complementary-status role="status" aria-live="polite"></p>
+</div>

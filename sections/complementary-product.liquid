@@ -1,0 +1,65 @@
+{%- comment -%}
+  Complementary product cross-sell section.
+
+  Renders a "Pairs well with" card below the buy box. The suggested product
+  is read from the product metafield `custom.complementary_product`
+  (product reference), so a merchant can swap the suggestion from the
+  Shopify admin — no code edits, no paid app.
+
+  Add it in the theme editor: product template → Add section →
+  "Complementary product", right after the product information section.
+{%- endcomment -%}
+
+{%- liquid
+  assign complement = product.metafields.custom.complementary_product.value
+-%}
+
+{%- if complement -%}
+
+  {{ 'complementary-product.css' | asset_url | stylesheet_tag }}
+
+  {%- render 'complementary-product-card',
+      complement: complement,
+      heading: section.settings.heading,
+      add_label: section.settings.add_button_label,
+      sold_out_label: section.settings.sold_out_label,
+      section_id: section.id
+  -%}
+
+  <script src="{{ 'complementary-core.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'complementary-product.js' | asset_url }}" defer="defer"></script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Complementary product",
+  "tag": "section",
+  "class": "complementary-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pairs well with"
+    },
+    {
+      "type": "text",
+      "id": "add_button_label",
+      "label": "Add both button label",
+      "default": "Add both to cart"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out label",
+      "default": "Sold out"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Complementary product"
+    }
+  ]
+}
+{% endschema %}
